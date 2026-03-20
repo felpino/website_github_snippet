@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_frontend_github" inherit_id="website.assets_frontend" name="GitHub Snippet Assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/css" href="/website_github_snippet/static/src/css/github_snippet.css"/>
+            <script type="text/javascript" src="/website_github_snippet/static/src/js/github_snippet.js"></script>
+        </xpath>
+    </template>
+
+    <template id="assets_editor_github" inherit_id="website.assets_editor" name="GitHub Snippet Editor Assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/website_github_snippet/static/src/js/github_options.js"></script>
+        </xpath>
+    </template>
+
+</odoo>

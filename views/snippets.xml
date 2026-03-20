@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_github_repo" name="GitHub Repository Card">
+        <section class="s_github_repo oe_snippet py-5" data-name="GitHub Repository" data-user="" data-repo="" data-token="" style="background-color: #0d1117 !important;">
+            <div class="container">
+                <div class="gh-embed-container shadow-lg">
+                    <!-- Repo Header -->
+                    <div class="gh-header d-flex align-items-center justify-content-between">
+                        <div class="gh-repo-title">
+                            <i class="fa fa-book mr-2 text-muted"/>
+                            <span class="gh-user-name">user</span>
+                            <span class="text-muted mx-1">/</span>
+                            <span class="gh-repo-name font-weight-bold text-white">repo</span>
+                            <span class="gh-badge ml-2">Public</span>
+                        </div>
+                        <div class="gh-actions d-none d-md-block">
+                            <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary mr-2">
+                                <i class="fa fa-star-o mr-1"/> Star
+                            </a>
+                            <a href="#" class="gh-btn-primary github-link" target="_blank">
+                                <i class="fa fa-code mr-1"/> Code
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Main Content area -->
+                    <div class="gh-content row no-gutters p-4">
+                        <div class="gh-main col-12 col-md-8 mb-4 mb-md-0 pr-md-4">
+                            <!-- Commit bar -->
+                            <div class="gh-commit-bar mb-3 p-2 rounded border border-secondary" style="background-color: #161b22;">
+                                <div class="d-flex align-items-center text-muted small">
+                                    <i class="fa fa-history mr-2"/> <span class="gh-commit-msg">Loading latest commits...</span>
+                                </div>
+                            </div>
+                            
+                            <!-- File list -->
+                            <div class="gh-file-table rounded border border-secondary">
+                                <!-- JS will fill this -->
+                                <div class="gh-file-item text-center py-4 text-muted">
+                                    <i class="fa fa-spinner fa-spin mr-2"/> Cargando archivos...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="gh-sidebar col-12 col-md-4">
+                            <div class="gh-sidebar-section mb-4">
+                                <h3 class="gh-sidebar-title h6 border-bottom border-secondary pb-2">About</h3>
+                                <p class="gh-sidebar-text github-desc mt-2">
+                                    No description, website, or topics provided.
+                                </p>
+                            </div>
+                            
+                            <div class="gh-sidebar-section">
+                                <h3 class="gh-sidebar-title h6 border-bottom border-secondary pb-2">Stats</h3>
+                                <a href="#" class="gh-stat-item stars">
+                                    <i class="fa fa-star-o"/> <span class="gh-stat-count">0</span> stars
+                                </a>
+                                <a href="#" class="gh-stat-item forks mt-2">
+                                    <i class="fa fa-code-fork"/> <span class="gh-stat-count">0</span> forks
+                                </a>
+                                <a href="#" class="gh-stat-item watchers mt-2">
+                                    <i class="fa fa-eye"/> <span class="gh-stat-count">0</span> watching
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_github_repo_options" inherit_id="website.snippet_options">
+        <xpath expr="." position="inside">
+            <div data-selector=".s_github_repo" data-js="GitHubRepoOptions">
+                <we-title>GitHub Embed Config</we-title>
+                <we-button class="o_we_bg_brand text-white w-100 gh-config-btn" data-no-check="true">
+                    <i class="fa fa-cog mr-1"/> Configurar Repositorio
+                </we-button>
+                <we-button class="o_we_bg_danger text-white w-100 mt-1 gh-clear-btn" data-no-check="true">
+                    <i class="fa fa-trash mr-1"/> Limpiar todo
+                </we-button>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="add_to_snippets" inherit_id="website.snippets">
+        <xpath expr="//div[@id='snippet_structure']" position="before">
+            <div id="snippet_github" class="o_panel">
+                <div class="o_panel_header">
+                    <i class="fa fa-github"/> GitHub
+                </div>
+                <div class="o_panel_body">
+                    <t t-snippet="website_github_snippet.s_github_repo" string="GitHub Repository" t-thumbnail="/website_github_snippet/static/description/icon.png"/>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
